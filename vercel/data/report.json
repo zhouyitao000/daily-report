@@ -1,0 +1,29 @@
+{
+  "title": "网站数据日报 - 2026-03-18",
+  "yesterday": {
+    "pv": 5315,
+    "uv": 3963,
+    "sessions": 5538,
+    "revenue": 1440,
+    "orders": 26
+  },
+  "comparison": {
+    "pvChange": "-0.7",
+    "uvChange": "-1.2",
+    "revenueChange": "23.5"
+  },
+  "monthTotal": {
+    "pv": 82295,
+    "uv": 57332,
+    "revenue": 19235,
+    "orders": 290
+  },
+  "trends": {
+    "pvChart": " █     \n █     \n █     \n █  █ █\n █  ███\n██  ███\n███████",
+    "revenueChart": "      █\n █    █\n █  ███\n █  ███\n █  ███\n █  ███\n███████"
+  },
+  "alerts": {
+    "items": []
+  },
+  "generatedAt": "2026/3/18 21:52:29"
+}

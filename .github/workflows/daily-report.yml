@@ -1,0 +1,52 @@
+name: Daily Report
+
+on:
+  schedule:
+    # 每天上午 9:00 (UTC+8)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  generate-report:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        
+    - name: Install dependencies
+      run: npm install
+      
+    - name: Create GA4 service account key
+      run: |
+        mkdir -p config
+        echo '${{ secrets.GA4_SERVICE_ACCOUNT_KEY }}' > config/ga4-service-account.json
+        
+    - name: Create .env file
+      run: |
+        cat > .env << EOF
+        NODE_ENV=production
+        GA4_PROPERTY_ID=${{ secrets.GA4_PROPERTY_ID }}
+        GA4_SERVICE_ACCOUNT_KEY_PATH=./config/ga4-service-account.json
+        STRIPE_SECRET_KEY=${{ secrets.STRIPE_SECRET_KEY }}
+        CUSTOM_API_URL=${{ secrets.CUSTOM_API_URL }}
+        CUSTOM_API_KEY=${{ secrets.CUSTOM_API_KEY }}
+        SMTP_HOST=${{ secrets.SMTP_HOST }}
+        SMTP_PORT=${{ secrets.SMTP_PORT }}
+        SMTP_USER=${{ secrets.SMTP_USER }}
+        SMTP_PASS=${{ secrets.SMTP_PASS }}
+        EMAIL_TO=${{ secrets.EMAIL_TO }}
+        EMAIL_SUBJECT_PREFIX=[数据日报]
+        TIMEZONE=Asia/Shanghai
+        ALERT_TRAFFIC_THRESHOLD=20
+        ALERT_REVENUE_THRESHOLD=20
+        ALERT_ENABLED=true
+        EOF
+        
+    - name: Generate and send report
+      run: node report.js --real

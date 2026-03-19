@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Service account keys (sensitive)
+config/ga4-service-account.json
+
+# Reports (generated)
+reports/*.html
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
